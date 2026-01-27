@@ -54,3 +54,12 @@ Ordered from JLCPCB 2025-12-27
    - Shipping Estimate:  $3.12  (was $7.28, but got some coupon)
    - Sales Tax:          $0.39
    - Grand Total:        $6.61
+
+Notes:
+- Assembled with 220 ohm resitors
+- Diodes are backwards - they pull P30 up, but chip has no pull-downs...
+- Board is assymetric, we should center the chip
+- Need to check if we really need 7 resistors.. Can we do with 5? How much worse will brightness be?
+- The power switch shorting Vcc an GND is a cute trick.. if there are large filter caps on-board.
+  But it also makes it impossible to in-circure reprogram the device when battery is installed
+- Now that I plan to program device with on-board buttons, why did I bother with programming connector at all?
