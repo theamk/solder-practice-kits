@@ -8,9 +8,9 @@ Hardware connection:
   P1.1, P1.6, P1.7, P5.4, P5.5 - COL outputs
 */
 
-// characters from font_ll.c
-extern __CODE const uint8_t font_ll[];
-extern __CODE const uint8_t font_ll_size;
+// characters from font_5x7.c
+extern __CODE const uint8_t font_5x7[];
+extern __CODE const uint8_t font_5x7_size;
 
 // Uncomment line below when COL outputs are anodes (positive), LDM-575AX variant
 //#define COL_ANODE
@@ -47,17 +47,36 @@ void hw_init() {
   EA = 1; // enable interrupts
 }
 
+uint8_t active_col = 0;
+
+// Set display to current row matrix, column comes from active_col global
+// Rows are bits: LSB(0x01) is top row, bit 7 (0x40) is bottom row
+// Columns are scanned: active_col==0 is left column, active_col==5 is right column
+inline static void hw_set_display_value(uint8_t rows) {
+  // Columns off
+  P1 = P1_BASE; P5 = P5_BASE;
+  // Set value
+  P3 = P3_BASE ^ (rows << 1);
+  // Set column
+  switch (active_col) {
+  case 0: P11 = (~COL_IDLE) & 1; break;
+  case 1: P16 = (~COL_IDLE) & 1; break;
+  case 2: P17 = (~COL_IDLE) & 1; break;
+  case 3: P54 = (~COL_IDLE) & 1; break;
+  default: P55 = (~COL_IDLE) & 1; break;
+  }
+}
+
 
 // Persistent settings
 uint8_t scroll_mode = 1;
 // indices into "font" array, null-terminated
-char message[] = {1, 2, 3, 3, 4, 0};
+char message[] = {1, 2, 3, 4, 5, 6, 7, 0};
 
 // Interrupt handler state
 uint16_t isteps = 0;
 uint8_t letter_idx = 0;
 uint8_t letter_shift = 0;
-uint8_t active_col = 0;
 
 
 INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
@@ -75,15 +94,12 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
     isteps = 0;
   }
 
-  // Generate pixels
-  // Rows are bits: LSB(0x01) is top row, bit 7 (0x40) is bottom row
-  // Columns are scanned: active_col==0 is left column, active_col==5 is right column
   uint8_t rows;
 
   if (!scroll_mode) {
     uint8_t c = message[letter_idx];
     // a small pause between letters, so we can distiguish duplicate ones
-    rows = (letter_shift == 0) ? 0 : font_ll[active_col + c * 5];
+    rows = (letter_shift == 0) ? 0 : font_5x7[active_col + c * 5];
   } else {
     // scroll letter continously
     // shift  *0 *1 *2 *3 *4 <-- active_col
@@ -96,28 +112,16 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
     uint8_t a_idx = active_col + letter_shift;
     if (a_idx <= 4) {         // Previous character
       uint8_t c = letter_idx ? message[letter_idx - 1] : 0;
-      rows = font_ll[c * 5 + a_idx];
+      rows = font_5x7[c * 5 + a_idx];
     } else if (a_idx == 5) {   // blank between letters
       rows = 0;
     } else {  // Current character
       uint8_t c = message[letter_idx];
-      rows = font_ll[c * 5 + a_idx - 6];
+      rows = font_5x7[c * 5 + a_idx - 6];
     }
   }
 
-  // Columns off
-  P1 = P1_BASE; P5 = P5_BASE;
-  // Set value
-  P3 = P3_BASE ^ (rows << 1);
-  // Set column
-  switch (active_col) {
-  case 0: P11 = (~COL_IDLE) & 1; break;
-  case 1: P16 = (~COL_IDLE) & 1; break;
-  case 2: P17 = (~COL_IDLE) & 1; break;
-  case 3: P54 = (~COL_IDLE) & 1; break;
-  default: P55 = (~COL_IDLE) & 1; break;
-  }
-
+  hw_set_display_value(rows);
 }
 
 
