@@ -60,6 +60,8 @@ Notes:
 - Diodes are backwards - they pull P30 up, but chip has no pull-downs...
 - Board is assymetric, we should center the chip
 - Need to check if we really need 7 resistors.. Can we do with 5? How much worse will brightness be?
-- The power switch shorting Vcc an GND is a cute trick.. if there are large filter caps on-board.
-  But it also makes it impossible to in-circure reprogram the device when battery is installed
+- The power switch shorting Vcc an GND is a cute trick.. if there were any filter caps on-board.
+  But it also makes it impossible to in-circut reprogram the device when battery is installed.
 - Now that I plan to program device with on-board buttons, why did I bother with programming connector at all?
+- +/- buttons is connected to RxD pin.. so when programmer is hooked up, it is driving those high hard,
+  making those buttons not work.
