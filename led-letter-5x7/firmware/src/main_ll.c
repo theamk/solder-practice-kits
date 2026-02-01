@@ -88,6 +88,15 @@ inline static void hw_enable_display_rows(uint8_t rows) {
 __CODE const uint16_t reload_values[NUM_MESSAGE_SPEED] =
   {700, 500, 300, 100, 70};
 
+// end-of-text marker
+__CODE const uint8_t eot_marker[5] = {
+  0b0000000,
+  0b0001000,
+  0b0010100,
+  0b0001000,
+  0b0000000
+};
+
 // Persistent settings
 typedef struct settings_struct {
   uint8_t scroll_mode;
@@ -95,8 +104,8 @@ typedef struct settings_struct {
 
   uint16_t reserved;
 
-// indices into "font" array, null-terminated
-#define MAX_MESSAGE_LEN    16
+// indices into "font" array, right-padded with 0xff value
+#define MAX_MESSAGE_LEN    32
   char message[MAX_MESSAGE_LEN];
 
 #define TRAILER_VAL        0x27CD
@@ -110,6 +119,11 @@ settings_t s = {
   {'H' - 64, 'E' - 64, 'L' - 64, 'L' - 64, 'O' - 64, 0},
   TRAILER_VAL // trailer
 };
+
+// Derived state: length of s.message, number of characters
+// Invariant: message_len >= 1
+// Invariant: s.message[message_len] == 0xff, s.message[message_len - 1] != 0xff
+uint8_t message_len = 0;
 
 // Interrupt handler state
 uint16_t isteps = 1;
@@ -155,9 +169,9 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
   if (!--isteps) {
     if (++letter_shift >= 6) {
       // Letter done, next one
+      // We include one extra character to serve as a space
+      if (++letter_idx > message_len) { letter_idx = 0; };
       letter_shift = 0;
-      // We include null terminator as well, to serve as a space
-      if (!s.message[letter_idx++]) { letter_idx = 0; };
     }
     if (edit_mode == 0xff) {
       isteps = reload_values[s.message_speed];
@@ -175,10 +189,12 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
   } else if (edit_mode != 0xff) {
     uint8_t c = s.message[edit_mode];
     // blink letters to show we are editing, except for space which we alternate with underscore
-    rows = (((letter_shift % 2) == 0) || pause_blink) ?
-      font_5x7[active_col + c * 5] : (c == 0) ? 0x40 : 0;
+    // if we are beyond end-of-text
+    rows = (((letter_shift % 2) == 0) && !pause_blink) ? 0 :
+      (edit_mode >= message_len) ? eot_marker[active_col] :
+      (c == 0) ? 0x40 : font_5x7[active_col + c * 5];
   } else if (!s.scroll_mode) {
-    uint8_t c = s.message[letter_idx];
+    uint8_t c = (letter_idx >= message_len) ? 0 : s.message[letter_idx];
     // a small pause between letters, so we can distiguish duplicate ones
     rows = (letter_shift == 0) ? 0 : font_5x7[active_col + c * 5];
   } else {
@@ -197,11 +213,10 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
     } else if (a_idx == 5) {   // blank between letters
       rows = 0;
     } else {  // Current character
-      uint8_t c = s.message[letter_idx];
+      uint8_t c = (letter_idx >= message_len) ? 0 : s.message[letter_idx];
       rows = font_5x7[c * 5 + a_idx - 6];
     }
   }
-
 
   // Select next column, and turn off lights so they don't interfere with buttons
   hw_select_display_column();
@@ -245,6 +260,15 @@ INTERRUPT(Timer0_Routine, EXTI_VectTimer0) {
   hw_enable_display_rows(rows);
 }
 
+void update_message_len_and_trim() {
+  uint8_t i = (MAX_MESSAGE_LEN - 1);
+  // Truncate eot characters (0xff)
+  while (i && (s.message[i] == 0xFF)) { i--; };
+  // Trim spaces
+  while (i && (s.message[i] == 0x00)) { s.message[i] = 0xff; i--; };
+  message_len = i + 1;
+}
+
 void settings_load() {
   // We could read via direct memory access, but that'd require putting MCU type
   // into firmware. Since we only do it once, we'll use IAP block instead.
@@ -257,28 +281,42 @@ void settings_load() {
   val |= IAP_ReadData() << 8;
 
   if (val != TRAILER_VAL) {
-    // indicate load failed
+    // indicate load failed, keep existing settings
     IAP_CmdRead(0); // check byte 0 to see if it's empty or corrupt
     msg_mode = (IAP_ReadData() == 0xff) ? 0x03 : 0x05;
     SYS_Delay(500);
     msg_mode = 0;
-    return;  // EEPROM empty, do not load
+  } else {
+    // Load OK, read from EEPROM
+    for (uint16_t i=0; i<sizeof(settings_t); i++) {
+      IAP_CmdRead(i);
+      ((uint8_t*)(&s))[i] = IAP_ReadData();
+    }
   }
-  for (uint16_t i=0; i<sizeof(settings_t); i++) {
-    IAP_CmdRead(i);
-    ((uint8_t*)(&s))[i] = IAP_ReadData();
+  update_message_len_and_trim();
+  // Validate / fix up the settings, in case of a bug or a firmware update
+  if (s.message_speed >= NUM_MESSAGE_SPEED) {
+    s.message_speed = 1;
+  };
+  for (uint8_t i=0; i<message_len; i++) {
+    if (s.message[i] >= font_5x7_size) {
+      s.message[i] = 1;
+    }
   }
-
-  // Fix up the settings, in case of a bug or firmware update
-  if (s.message_speed >= NUM_MESSAGE_SPEED) { s.message_speed = 1; };
 }
 
 void settings_save() {
   s.trailer = TRAILER_VAL; // just in case
 
+  uint16_t i;
+  // Pad message with 0xFF before saving
+  for (i=(message_len + 1); i<MAX_MESSAGE_LEN; i++) {
+    s.message[i] = 0xFF;
+  }
+
   // Idea: track "erase" vs "write" separately
   uint8_t need_change = 0;
-  for (uint16_t i=0; i<sizeof(settings_t); i++) {
+  for (i=0; i<sizeof(settings_t); i++) {
     IAP_CmdRead(i);
     if (((uint8_t*)(&s))[i] != IAP_ReadData()) {
       need_change = 1;
@@ -296,7 +334,7 @@ void settings_save() {
     return;
   }
 
-  for (uint16_t i=0; i<sizeof(settings_t); i++) {
+  for (i=0; i<sizeof(settings_t); i++) {
     IAP_WriteData(((uint8_t*)(&s))[i]);
     IAP_CmdWrite(i);
     if (IAP_IsCmdFailed()) {
@@ -323,7 +361,6 @@ void main(void) {
 #define AUTOWRITE_INTERVAL_DC    50
   static uint8_t write_timer = 0;
   static uint8_t just_erased_last = 0;
-
 
   while (1) {
     // Interrupt takes care of lights and button debounce
@@ -358,35 +395,44 @@ void main(void) {
       }
     } else {  // edit mode
 
+      uint8_t char_edited = 0;
       if (plus_press) {
         plus_press = 0;
-        if (s.message[edit_mode] == 0) {
-          // starting new character, ensure we still have terminator
-          s.message[edit_mode + 1] = 0;
-        }
-        if (++s.message[edit_mode] >= font_5x7_size) {
-          // Don't allow zero value except at the end of string
-          s.message[edit_mode] = (s.message[edit_mode + 1] == 0) ? 0 : 1;
-        }
-        just_erased_last = !s.message[edit_mode];
-        restart_display_state();
-        pause_blink = PAUSE_BLINK_AFTER_CHANGE;
+        just_erased_last = 0;
+        if (edit_mode == message_len) { // Start a new character
+          s.message[edit_mode] = 0;
+          message_len++;
+        } else if (s.message[edit_mode] < (font_5x7_size - 1)) { // Regular increment
+          s.message[edit_mode]++;
+        } else if (edit_mode && (edit_mode == (message_len - 1))) { // Erase final character
+          message_len--;
+          s.message[edit_mode] = 0xff;
+          just_erased_last = 1;
+        } else { // Regular wrap to zero
+          s.message[edit_mode] = 0;
+        };
+        char_edited = 1;
       }
 
       if (minus_press) {
         minus_press = 0;
-        if (s.message[edit_mode] == 0) {
-          // starting new character, ensure we still have terminator
-          s.message[edit_mode + 1] = 0;
-        }
-        if ((s.message[edit_mode] == 0) ||
-            ((s.message[edit_mode] == 1) && (s.message[edit_mode + 1] != 0))) {
-          // Don't allow zero value except at the end of string
+        just_erased_last = 0;
+        if (edit_mode == message_len) { // Start a new character
           s.message[edit_mode] = font_5x7_size - 1;
-        } else {
+          message_len++;
+        } else if (s.message[edit_mode] > 0) { // Regular decrement
           s.message[edit_mode]--;
+        } else if (edit_mode && (edit_mode == (message_len - 1))) { // Erase final character
+          message_len--;
+          s.message[edit_mode] = 0xff;
+          just_erased_last = 1;
+        } else { // Regular wrap to max char
+          s.message[edit_mode] = font_5x7_size - 1;
         }
-        just_erased_last = !s.message[edit_mode];
+        char_edited = 1;
+      }
+
+      if (char_edited) {
         restart_display_state();
         pause_blink = PAUSE_BLINK_AFTER_CHANGE;
       }
@@ -396,8 +442,9 @@ void main(void) {
           // Special case: just erased last character. Instead of exiting, go back 1, so we erase next
           // if needed.
           edit_mode--;
-        } else if ((edit_mode >= (sizeof(s.message) - 2)) || (!s.message[edit_mode]) || (sel_press == 2)) {
+        } else if ((edit_mode >= (sizeof(s.message) - 2)) || (edit_mode >= message_len) || (sel_press == 2)) {
           // Either we passed end of message, or run out of space, or did a long press. Exit edit_mode.
+          update_message_len_and_trim();
           settings_save();
           edit_mode = 0xff;
         } else {
