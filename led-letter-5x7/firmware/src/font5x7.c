@@ -6,7 +6,7 @@
 //                      DO NOT EDIT
 // Instead, edit font5x7.piskel and run font5x7_to_c.py
 //
-__CODE const uint8_t font_5x7_size = 42;
+__CODE const uint8_t font_5x7_size = 49;
 __CODE const uint8_t font_5x7[] = {
     // .....
     // .....
@@ -24,14 +24,14 @@ __CODE const uint8_t font_5x7[] = {
     // X...X
     // X...X
     0x7c, 0x12, 0x11, 0x12, 0x7c,
-    // XXX..
-    // X..X.
-    // X...X
     // XXXX.
     // X...X
     // X...X
     // XXXX.
-    0x7f, 0x49, 0x49, 0x4a, 0x34,
+    // X...X
+    // X...X
+    // XXXX.
+    0x7f, 0x49, 0x49, 0x49, 0x36,
     // .XXX.
     // X...X
     // X....
@@ -40,14 +40,14 @@ __CODE const uint8_t font_5x7[] = {
     // X...X
     // .XXX.
     0x3e, 0x41, 0x41, 0x41, 0x22,
-    // XXXX.
+    // XXX..
+    // X..X.
     // X...X
     // X...X
     // X...X
-    // X...X
-    // X...X
-    // XXXX.
-    0x7f, 0x41, 0x41, 0x41, 0x3e,
+    // X..X.
+    // XXX..
+    0x7f, 0x41, 0x41, 0x22, 0x1c,
     // XXXXX
     // X....
     // X....
@@ -128,14 +128,14 @@ __CODE const uint8_t font_5x7[] = {
     // X...X
     // .....
     0x3e, 0x04, 0x08, 0x10, 0x3e,
-    // .XXX.
+    // ..X..
+    // .X.X.
     // X...X
     // X...X
     // X...X
-    // X...X
-    // X...X
-    // .XXX.
-    0x3e, 0x41, 0x41, 0x41, 0x3e,
+    // .X.X.
+    // ..X..
+    0x1c, 0x22, 0x41, 0x22, 0x1c,
     // .XXX.
     // X...X
     // X...X
@@ -212,10 +212,10 @@ __CODE const uint8_t font_5x7[] = {
     // .X.X.
     // .X.X.
     // ..X..
-    // .X...
-    // .X...
-    // X....
-    0x41, 0x36, 0x08, 0x06, 0x01,
+    // ..X..
+    // ..X..
+    // ..X..
+    0x01, 0x06, 0x78, 0x06, 0x01,
     // XXXXX
     // X...X
     // ...X.
@@ -277,9 +277,9 @@ __CODE const uint8_t font_5x7[] = {
     // ...X.
     // ..X..
     // ..X..
-    // ..X..
-    // ..X..
-    0x01, 0x01, 0x79, 0x05, 0x03,
+    // .X...
+    // .X...
+    0x01, 0x61, 0x19, 0x05, 0x03,
     // .XXX.
     // X...X
     // X...X
@@ -313,6 +313,38 @@ __CODE const uint8_t font_5x7[] = {
     // XXXXX
     0x7f, 0x7f, 0x7f, 0x7f, 0x7f,
     // .....
+    // ..X..
+    // ..X..
+    // XXXXX
+    // ..X..
+    // ..X..
+    // .....
+    0x08, 0x08, 0x3e, 0x08, 0x08,
+    // .....
+    // .....
+    // .....
+    // XXXXX
+    // .....
+    // .....
+    // .....
+    0x08, 0x08, 0x08, 0x08, 0x08,
+    // .....
+    // .....
+    // XXXXX
+    // .....
+    // XXXXX
+    // .....
+    // .....
+    0x14, 0x14, 0x14, 0x14, 0x14,
+    // ..X..
+    // ..X..
+    // ..X..
+    // ..X..
+    // ..X..
+    // .....
+    // ..X..
+    0x00, 0x00, 0x5f, 0x00, 0x00,
+    // .....
     // .X.X.
     // .....
     // .....
@@ -323,11 +355,27 @@ __CODE const uint8_t font_5x7[] = {
     // .....
     // .X.X.
     // .....
+    // X...X
+    // X...X
+    // .XXX.
+    // .....
+    0x18, 0x22, 0x20, 0x22, 0x18,
+    // .....
+    // .X.X.
+    // .....
     // .....
     // .XXX.
     // X...X
     // .....
     0x20, 0x12, 0x10, 0x12, 0x20,
+    // .....
+    // .X.X.
+    // .....
+    // .XXX.
+    // X...X
+    // X...X
+    // .....
+    0x30, 0x0a, 0x08, 0x0a, 0x30,
     // .....
     // .X.X.
     // .....
@@ -344,8 +392,16 @@ __CODE const uint8_t font_5x7[] = {
     // ..X..
     // .....
     0x0c, 0x1e, 0x3c, 0x1e, 0x0c,
+    // ..X..
+    // .X.X.
+    // XXXXX
+    // X...X
+    // X...X
+    // X...X
+    // XXXXX
+    0x7c, 0x46, 0x45, 0x46, 0x7c,
 
      0, 0, 0, 0, 0};
 
-static_assert(sizeof(font_5x7) == (5 * 42 + 5), "font size incorrect");
+static_assert(sizeof(font_5x7) == (5 * 49 + 5), "font size incorrect");
 
