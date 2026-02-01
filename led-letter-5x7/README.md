@@ -1,6 +1,6 @@
 LED letter badge
 
-# Part list
+# Assemlling and part list
 
 ### LED matrix 5x7, with 1.9mm pixel (pretty small)
 
@@ -42,6 +42,45 @@ The chip listens to instructions for first few mS after power-on, so you'll need
 GND.
 
 For advanced usage, you can get 4-pin 2.54mm clip and have auto-power-off circuit.
+
+# Operation manual
+
+Device starts in "display" mode. In display mode:
+- `+++`  to select scroll/blink mode
+- `---`  to choose speed
+- `SEL`  to enter "message edit" mode
+- Scroll/speed settings are permanently saved a few seconds after last edit
+
+In message edit mode, you start with editing first character. Controls:
+- `+++`  to increment current character
+- `---`  to decrement current character
+- `SEL`  to select next character
+- long-press `SEL` to exit message edit mode, and save any changes
+     - Alternetively, press `SEL` enough time to get to the last character
+- There is a space character at the end of the message. Edit it to make message longer.
+- Conversely, make last character into a space to make message shorter
+- Data is saved when you exit edit mode. If you turn device off instead, all changes will be gone.
+
+## Messages
+
+Sometimes device shows a message pattern on the screen
+```
+   SAVED   EMPTY   CORRUPT EFAIL   WFAIL
+    77      03      05      41      42
+   .ooo.   .ooo.   .ooo.   .ooo.   .....
+   .ooo.   .ooo.   .....   .....   .ooo.
+   .ooo.   .....   .ooo.   .....   .....
+   .....   .....   .....   .....   .....
+   .ooo.   .....   .....   .....   .....
+   .ooo.   .....   .....   .....   .....
+   .ooo.   .....   .....   .ooo.   .ooo.
+```
+
+- `SAVED` - saved settings to EEPROM (permanent storage)
+- `EMPTY` - EEPROM empty (device was just assembled)
+- `CORRUPT` - EEPROM has invalid data (powered off while writing?)
+- `EFAIL`/`WFAIL` - EEPROM failed to erase/write (low battery? chip has worn out?)
+
 
 # Testing/orders
 
