@@ -1120,7 +1120,7 @@
 			(net 1 "Net-(BT1-+)")
 			(pinfunction "+")
 			(pintype "passive")
-			(uuid "72b84c8b-08ce-41cf-af28-ecfa4517a7c5")
+			(uuid "0a99c3e2-4d15-4f92-9ec6-689981bd58ad")
 		)
 		(pad "1" thru_hole circle
 			(at 10.6 0 90)
@@ -1131,7 +1131,7 @@
 			(net 1 "Net-(BT1-+)")
 			(pinfunction "+")
 			(pintype "passive")
-			(uuid "72b84c8b-08ce-41cf-af28-ecfa4517a7c5")
+			(uuid "ebd186b5-8900-49a5-98e6-a0bd9c0bc887")
 		)
 		(pad "1" smd rect
 			(at 12.1 0 90)
@@ -1140,7 +1140,7 @@
 			(net 1 "Net-(BT1-+)")
 			(pinfunction "+")
 			(pintype "passive")
-			(uuid "72b84c8b-08ce-41cf-af28-ecfa4517a7c5")
+			(uuid "281ddf1f-0dd1-4341-9408-0d42bcb94d74")
 		)
 		(pad "2" smd circle
 			(at 0 0 90)
@@ -5772,6 +5772,309 @@
 			)
 		)
 	)
+	(footprint "clipboard:9aa0e511-31c3-4ec2-aaaa-68a098d79a3f"
+		(layer "B.Cu")
+		(uuid "75036225-f071-4c48-8ec4-ce6010576d25")
+		(at 137.147 110.765)
+		(property "Reference" ""
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(uuid "e061f443-3bf4-4406-a217-3ccbdfe7c44a")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(uuid "e89e1363-c173-4b25-bdf5-8fcaf2012774")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2442e28d-ce5c-492a-b50a-5ca7bd4c3e06")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "63841882-17fb-4f56-a114-ff7597fde56b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(attr board_only)
+		(fp_line
+			(start 0 0)
+			(end 0 -3.09)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "f2da0575-8d9e-4b23-8c97-0ba5e00f7707")
+		)
+		(fp_rect
+			(start 0.39 -0.65)
+			(end 2.24 -2.5)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "d9831b71-5050-4c5f-a33c-dd4aa82880c0")
+		)
+		(fp_arc
+			(start 0 -3.08983)
+			(mid 3.361779 -4.425495)
+			(end 5.55 -1.545)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "bb65feab-a093-40b7-b76c-f24cb4c3cba4")
+		)
+		(fp_arc
+			(start 5.55 -1.545)
+			(mid 3.361779 1.335495)
+			(end 0 -0.00017)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "f6ec4bd9-c48e-4c7d-8aa6-cdb0e3c30c48")
+		)
+		(fp_circle
+			(center 1.283193 -1.54)
+			(end 1.703193 -1.42)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "859314d0-d4e5-4a1e-a17a-ee2da66f7329")
+		)
+		(fp_circle
+			(center 2.56 -1.545)
+			(end 5.06 -1.545)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "2f96341a-02da-49a5-bc95-cc6443ad8be2")
+		)
+		(fp_circle
+			(center 3.82 -1.54)
+			(end 4.1 -1.18)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "2ec430c2-45d7-46b1-afc1-22b53ec90c71")
+		)
+		(fp_circle
+			(center 3.82 -1.54)
+			(end 4.41 -0.82)
+			(stroke
+				(width 0.1)
+				(type default)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "29f33de3-22d4-4239-aec7-dd20e2b9495d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "LOGO"
+		(layer "B.Cu")
+		(uuid "a378d9f1-c541-450c-9c18-d440ca3a2730")
+		(at 140.5382 104.521 -90)
+		(property "Reference" "G***"
+			(at 0 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "6735d924-abe5-43d1-ba81-450a5ae390f0")
+			(effects
+				(font
+					(size 1.5 1.5)
+					(thickness 0.3)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "LOGO"
+			(at 0.75 0 90)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9d270c1d-fee7-48d8-87fb-64ebf4d3b9a5")
+			(effects
+				(font
+					(size 1.5 1.5)
+					(thickness 0.3)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a4bb6ff7-f243-4130-87a5-6acb3456570c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0efdf9de-adb5-479f-accd-b7370910792c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_poly
+			(pts
+				(xy -10.675363 2.355943) (xy -10.675363 1.987827) (xy -10.344058 1.987827) (xy -10.182428 1.989979)
+				(xy -10.081751 1.997832) (xy -10.029445 2.013484) (xy -10.012929 2.039031) (xy -10.012754 2.043044)
+				(xy -10.003701 2.062306) (xy -9.970484 2.076604) (xy -9.904018 2.086637) (xy -9.795215 2.093105)
+				(xy -9.634991 2.096705) (xy -9.414259 2.098138) (xy -9.294928 2.098262) (xy -9.044525 2.097565)
+				(xy -8.85865 2.09501) (xy -8.728217 2.089897) (xy -8.64414 2.081528) (xy -8.597332 2.069203) (xy -8.578709 2.052223)
+				(xy -8.577102 2.043044) (xy -8.570592 2.033101) (xy -8.548058 2.024406) (xy -8.504988 2.016879)
+				(xy -8.436873 2.010439) (xy -8.339204 2.005002) (xy -8.207471 2.000489) (xy -8.037164 1.996817)
+				(xy -7.823773 1.993906) (xy -7.56279 1.991672) (xy -7.249704 1.990036) (xy -6.880005 1.988916) (xy -6.449184 1.988229)
+				(xy -5.952731 1.987895) (xy -5.52174 1.987827) (xy -2.466377 1.987827) (xy -2.466377 1.656522) (xy -2.466377 1.325218)
+				(xy -5.52174 1.325218) (xy -6.068614 1.325136) (xy -6.546476 1.324827) (xy -6.959936 1.324201) (xy -7.313606 1.323164)
+				(xy -7.612094 1.321625) (xy -7.860013 1.319492) (xy -8.061972 1.316673) (xy -8.222583 1.313076)
+				(xy -8.346456 1.308609) (xy -8.438201 1.303179) (xy -8.50243 1.296695) (xy -8.543752 1.289065) (xy -8.566779 1.280196)
+				(xy -8.576121 1.269998) (xy -8.577102 1.26424) (xy -8.582775 1.24326) (xy -8.606136 1.22836) (xy -8.656696 1.219024)
+				(xy -8.743967 1.214738) (xy -8.877461 1.214986) (xy -9.066689 1.219253) (xy -9.285205 1.225869)
+				(xy -9.543956 1.236073) (xy -9.751209 1.248307) (xy -9.900919 1.262059) (xy -9.987038 1.276818)
+				(xy -10.006099 1.286847) (xy -10.04768 1.305559) (xy -10.149766 1.31875) (xy -10.299348 1.324938)
+				(xy -10.343188 1.325218) (xy -10.505608 1.322714) (xy -10.608338 1.313656) (xy -10.665192 1.295723)
+				(xy -10.68983 1.26699) (xy -10.69705 1.212626) (xy -10.703299 1.097693) (xy -10.70817 0.935244)
+				(xy -10.711256 0.73833) (xy -10.712174 0.549164) (xy -10.712174 -0.110434) (xy -10.362464 -0.110434)
+				(xy -10.195761 -0.108458) (xy -10.090264 -0.10123) (xy -10.033632 -0.086802) (xy -10.013523 -0.063225)
+				(xy -10.012754 -0.055217) (xy -10.003701 -0.035955) (xy -9.970484 -0.021657) (xy -9.904018 -0.011624)
+				(xy -9.795215 -0.005156) (xy -9.634991 -0.001556) (xy -9.414259 -0.000123) (xy -9.294928 0.000001)
+				(xy -9.044525 -0.000696) (xy -8.85865 -0.003251) (xy -8.728217 -0.008364) (xy -8.64414 -0.016733)
+				(xy -8.597332 -0.029058) (xy -8.578709 -0.046037) (xy -8.577102 -0.055217) (xy -8.570797 -0.064025)
+				(xy -8.549236 -0.071861) (xy -8.508447 -0.078778) (xy -8.444461 -0.084833) (xy -8.353305 -0.090082)
+				(xy -8.231009 -0.094578) (xy -8.073603 -0.098379) (xy -7.877115 -0.10154) (xy -7.637575 -0.104115)
+				(xy -7.351012 -0.106161) (xy -7.013455 -0.107734) (xy -6.620933 -0.108887) (xy -6.169475 -0.109678)
+				(xy -5.655112 -0.110161) (xy -5.073871 -0.110392) (xy -4.625852 -0.110434) (xy -4.065319 -0.110671)
+				(xy -3.506882 -0.111359) (xy -2.957254 -0.112466) (xy -2.423147 -0.11396) (xy -1.911274 -0.115809)
+				(xy -1.428346 -0.11798) (xy -0.981078 -0.120441) (xy -0.576181 -0.12316) (xy -0.220367 -0.126105)
+				(xy 0.07965 -0.129242) (xy 0.317158 -0.132541) (xy 0.435742 -0.134776) (xy 1.546087 -0.159118) (xy 1.546087 -0.46608)
+				(xy 1.546087 -0.773043) (xy -3.515508 -0.773043) (xy -4.233444 -0.77311) (xy -4.881269 -0.773336)
+				(xy -5.462494 -0.773761) (xy -5.980631 -0.774422) (xy -6.439193 -0.775357) (xy -6.841689 -0.776605)
+				(xy -7.191633 -0.778204) (xy -7.492536 -0.780192) (xy -7.747909 -0.782608) (xy -7.961265 -0.785491)
+				(xy -8.136115 -0.788877) (xy -8.275971 -0.792806) (xy -8.384344 -0.797317) (xy -8.464747 -0.802446)
+				(xy -8.52069 -0.808233) (xy -8.555686 -0.814716) (xy -8.573247 -0.821934) (xy -8.577102 -0.82826)
+				(xy -8.586155 -0.847522) (xy -8.619372 -0.86182) (xy -8.685838 -0.871853) (xy -8.79464 -0.878321)
+				(xy -8.954864 -0.881921) (xy -9.175596 -0.883354) (xy -9.294928 -0.883478) (xy -9.545331 -0.882781)
+				(xy -9.731206 -0.880226) (xy -9.861639 -0.875113) (xy -9.945716 -0.866744) (xy -9.992523 -0.854419)
+				(xy -10.011147 -0.83744) (xy -10.012754 -0.82826) (xy -10.02527 -0.801939) (xy -10.071045 -0.785281)
+				(xy -10.162423 -0.776339) (xy -10.311744 -0.773164) (xy -10.362464 -0.773043) (xy -10.712174 -0.773043)
+				(xy -10.712174 -1.362028) (xy -10.712174 -1.951014) (xy -11.227537 -1.951014) (xy -11.742899 -1.951014)
+				(xy -11.742899 -1.693333) (xy -11.742899 -1.435652) (xy -13.926428 -1.435652) (xy -14.452722 -1.434925)
+				(xy -14.919168 -1.432767) (xy -15.323682 -1.429213) (xy -15.664184 -1.424298) (xy -15.93859 -1.418056)
+				(xy -16.144819 -1.410522) (xy -16.280789 -1.40173) (xy -16.328385 -1.395755) (xy -16.659371 -1.298984)
+				(xy -16.965937 -1.138413) (xy -17.238667 -0.922322) (xy -17.468146 -0.658988) (xy -17.644958 -0.356689)
+				(xy -17.717022 -0.174786) (xy -17.74729 -0.072889) (xy -17.768564 0.031347) (xy -17.782322 0.153738)
+				(xy -17.79004 0.310101) (xy -17.793197 0.516252) (xy -17.793526 0.644204) (xy -17.791461 0.772859)
+				(xy -17.629799 0.772859) (xy -17.625566 0.436097) (xy -17.584711 0.111236) (xy -17.507237 -0.182956)
+				(xy -17.422776 -0.376497) (xy -17.286145 -0.579962) (xy -17.106376 -0.77844) (xy -16.907275 -0.947978)
+				(xy -16.76383 -1.039476) (xy -16.685735 -1.08068) (xy -16.61307 -1.116026) (xy -16.53974 -1.14597)
+				(xy -16.459653 -1.170967) (xy -16.366713 -1.191474) (xy -16.254826 -1.207946) (xy -16.1179 -1.22084)
+				(xy -15.949838 -1.230611) (xy -15.744548 -1.237714) (xy -15.495936 -1.242607) (xy -15.197906 -1.245745)
+				(xy -14.844367 -1.247584) (xy -14.429222 -1.248579) (xy -13.960797 -1.249171) (xy -11.742899 -1.251594)
+				(xy -11.742899 0.386522) (xy -11.558841 0.386522) (xy -11.558841 -1.766956) (xy -11.209131 -1.766956)
+				(xy -10.859421 -1.766956) (xy -10.859421 -0.441738) (xy -10.712174 -0.441738) (xy -10.712174 -0.588985)
+				(xy -10.362464 -0.588985) (xy -10.012754 -0.588985) (xy -10.012754 -0.441738) (xy -9.828696 -0.441738)
+				(xy -9.828696 -0.69942) (xy -9.294928 -0.69942) (xy -8.76116 -0.69942) (xy -8.76116 -0.441738) (xy -8.76116 -0.441604)
+				(xy -8.577102 -0.441604) (xy -8.577102 -0.588716) (xy -3.671957 -0.598189) (xy -3.076077 -0.599406)
+				(xy -2.49998 -0.600711) (xy -1.94801 -0.602089) (xy -1.424514 -0.603523) (xy -0.933834 -0.604997)
+				(xy -0.480315 -0.606494) (xy -0.068302 -0.607999) (xy 0.29786 -0.609496) (xy 0.613828 -0.610968)
+				(xy 0.875256 -0.612398) (xy 1.077801 -0.613772) (xy 1.217117 -0.615072) (xy 1.288861 -0.616282)
+				(xy 1.297608 -0.616729) (xy 1.338007 -0.609769) (xy 1.357195 -0.562776) (xy 1.362029 -0.460144)
+				(xy 1.362029 -0.294492) (xy -3.607537 -0.294492) (xy -8.577102 -0.294492) (xy -8.577102 -0.441604)
+				(xy -8.76116 -0.441604) (xy -8.76116 -0.184057) (xy -9.294928 -0.184057) (xy -9.828696 -0.184057)
+				(xy -9.828696 -0.441738) (xy -10.012754 -0.441738) (xy -10.012754 -0.294492) (xy -10.362464 -0.294492)
+				(xy -10.712174 -0.294492) (xy -10.712174 -0.441738) (xy -10.859421 -0.441738) (xy -10.859421 0.386522)
+				(xy -10.859421 1.656522) (xy -10.675363 1.656522) (xy -10.675363 1.509276) (xy -10.344058 1.509276)
+				(xy -10.012754 1.509276) (xy -10.012754 1.656522) (xy -9.828696 1.656522) (xy -9.828696 1.398841)
+				(xy -9.294928 1.398841) (xy -8.76116 1.398841) (xy -8.76116 1.656522) (xy -8.577102 1.656522) (xy -8.577102 1.509276)
+				(xy -5.613769 1.509276) (xy -2.650435 1.509276) (xy -2.650435 1.656522) (xy -2.650435 1.803769)
+				(xy -5.613769 1.803769) (xy -8.577102 1.803769) (xy -8.577102 1.656522) (xy -8.76116 1.656522) (xy -8.76116 1.914204)
+				(xy -9.294928 1.914204) (xy -9.828696 1.914204) (xy -9.828696 1.656522) (xy -10.012754 1.656522)
+				(xy -10.012754 1.803769) (xy -10.344058 1.803769) (xy -10.675363 1.803769) (xy -10.675363 1.656522)
+				(xy -10.859421 1.656522) (xy -10.859421 2.540001) (xy -11.209131 2.540001) (xy -11.558841 2.540001)
+				(xy -11.558841 0.386522) (xy -11.742899 0.386522) (xy -11.742899 0.644204) (xy -11.742899 2.540001)
+				(xy -13.943861 2.540001) (xy -14.423912 2.539899) (xy -14.836499 2.539294) (xy -15.187779 2.537733)
+				(xy -15.48391 2.534768) (xy -15.731051 2.529946) (xy -15.93536 2.522817) (xy -16.102996 2.512929)
+				(xy -16.240115 2.499833) (xy -16.352878 2.483077) (xy -16.447441 2.462211) (xy -16.529963 2.436783)
+				(xy -16.606603 2.406342) (xy -16.683518 2.370439) (xy -16.756019 2.33412) (xy -16.946891 2.210206)
+				(xy -17.138589 2.038873) (xy -17.308691 1.842561) (xy -17.422776 1.666844) (xy -17.528404 1.407002)
+				(xy -17.597412 1.10275) (xy -17.629799 0.772859) (xy -17.791461 0.772859) (xy -17.788734 0.942786)
+				(xy -17.772077 1.183798) (xy -17.740134 1.382809) (xy -17.689485 1.555386) (xy -17.616707 1.717097)
+				(xy -17.522653 1.876872) (xy -17.381935 2.059947) (xy -17.200817 2.243966) (xy -17.003599 2.406671)
+				(xy -16.814586 2.525806) (xy -16.813386 2.526416) (xy -16.742151 2.561684) (xy -16.673378 2.592457)
+				(xy -16.601749 2.619042) (xy -16.521946 2.641746) (xy -16.428654 2.660877) (xy -16.316554 2.676744)
+				(xy -16.180331 2.689652) (xy -16.014665 2.699911) (xy -15.814241 2.707828) (xy -15.573742 2.71371)
+				(xy -15.28785 2.717866) (xy -14.951248 2.720602) (xy -14.558619 2.722227) (xy -14.104645 2.723047)
+				(xy -13.584011 2.723372) (xy -13.408624 2.723419) (xy -10.675363 2.724059)
+			)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "bdd481f9-ee2f-466e-838f-6304b650fdc1")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "LOGO"
 		(layer "B.Cu")
 		(uuid "e447be78-76d1-484e-90eb-4a176fec5d32")
@@ -6033,6 +6336,17 @@
 		(layer "F.SilkS")
 		(uuid "477f78d0-1cd3-46cc-a7c1-eaf3c9ee3684")
 	)
+	(gr_circle
+		(center 171.423385 97.762112)
+		(end 175.423385 97.762112)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "4bb4694c-6969-4db4-8103-e40c54d113be")
+	)
 	(gr_line
 		(start 154.074154 98.474156)
 		(end 169.902737 109.506197)
@@ -6072,6 +6386,17 @@
 		)
 		(layer "F.SilkS")
 		(uuid "7a56a6c0-8882-4c2d-aedb-fa4f9092c1a8")
+	)
+	(gr_circle
+		(center 107.95 97.79)
+		(end 111.95 97.79)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "8cbaacd4-4a9d-4152-86d3-4490959b6e0c")
 	)
 	(gr_line
 		(start 153.402737 119.506197)
@@ -6209,6 +6534,107 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "d55b796e-ad31-4257-9761-0e6533e1aa55")
+	)
+	(image
+		(at 136.8806 115.1636)
+		(layer "F.Cu")
+		(data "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"
+			"SUVORK5CYII="
+		)
+		(uuid "a02d7725-3002-471b-9220-3b313b0cce7f")
 	)
 	(gr_text "start"
 		(at 175.768 150.368 0)
@@ -6463,6 +6889,30 @@
 				(thickness 0.1)
 			)
 			(justify left bottom mirror)
+		)
+	)
+	(gr_text "+"
+		(at 143.6116 108.4326 0)
+		(layer "B.SilkS")
+		(uuid "9061215e-b493-4983-907a-73db6415a809")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.1)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "-\n"
+		(at 136.2202 108.331 0)
+		(layer "B.SilkS")
+		(uuid "98b09639-db04-4ca0-915e-e1c883195aa6")
+		(effects
+			(font
+				(size 1.5 1.5)
+				(thickness 0.1)
+			)
+			(justify mirror)
 		)
 	)
 	(gr_text "Catch-man v1.1\ndesigned by \ntheamk\n"

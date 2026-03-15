@@ -59,13 +59,21 @@ Notes for next rev:
     - Piezo speaker model unknown, measured: D=14mm H=7mm Spacing=7.6mm C=13.6nF
     - Dynamic speaker (say 16 ohm) is 190mA, way too much for CR2032 anyway
 - Let's make eyes be different - rectangular LED, or bigger, or smaller...
+- Add assembly diagram showing how to insert LEDs
 
 ### Revision 1.1
 
 Changes:
 - Put "catch-man" in large font on front side (this required moving speaker down)
-- Set "thing" outlines to be much thicker
+- Set "thing" outlines to be much thicker, added circles around the eyes
 - Re-route front traces to not intersect silkscreen lines.. in general, move more stuff to the back, via's are neat
 - Removed transistor, added mute switch instead
 - Updated speaker spacing to 7.6mm
 - Added a single mounting hole in the very center
+- Added an LED graphic to illustrate LED polarity
+
+Pricing estimate:
+- lead-free, green/purple/blue/black, (white/red/yellow extra when doing lead-free)
+     - 10x $16.10 + $11.69 shipping  ($2.80 ea)
+     - 20x $26.90 + $17.12 shipping  ($2.20 ea)
+     - 30x $37.80 + $23.79 shipping  ($2.05 ea)
