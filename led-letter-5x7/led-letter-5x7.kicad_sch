@@ -2480,6 +2480,10 @@
 		(color 0 0 0 0)
 		(uuid "d289a724-2923-49c0-8ea8-5340d29cb637")
 	)
+	(no_connect
+		(at 63.5 85.09)
+		(uuid "464c223c-444d-413c-9144-7f6dc795086d")
+	)
 	(bus_entry
 		(at 246.38 88.9)
 		(size -2.54 -2.54)
@@ -2990,16 +2994,6 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 90.17) (xy 63.5 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85235f32-2ff2-4631-bbd8-4a3f46f26ecd")
-	)
-	(wire
-		(pts
 			(xy 48.26 90.17) (xy 48.26 91.44)
 		)
 		(stroke
@@ -3057,16 +3051,6 @@
 			(type default)
 		)
 		(uuid "983ac070-ddd4-427a-a3b9-409495415f9d")
-	)
-	(wire
-		(pts
-			(xy 63.5 85.09) (xy 63.5 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9b339584-22b0-4cdb-af73-5b1e3faa1d14")
 	)
 	(bus
 		(pts
@@ -3963,8 +3947,8 @@
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+		(on_board no)
+		(dnp yes)
 		(uuid "442a0bdf-b265-4062-977f-6aa09af86898")
 		(property "Reference" "J1"
 			(at 210.185 55.88 0)
@@ -4435,7 +4419,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148")
-		(at 237.49 52.07 0)
+		(at 237.49 52.07 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4443,7 +4427,7 @@
 		(dnp no)
 		(uuid "8fbdfcf7-04b9-489d-81ca-b248b90e277d")
 		(property "Reference" "D1"
-			(at 238.252 47.498 0)
+			(at 237.744 50.038 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4451,7 +4435,7 @@
 			)
 		)
 		(property "Value" "1N4148"
-			(at 238.506 49.276 0)
+			(at 238.252 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4997,7 +4981,7 @@
 	)
 	(symbol
 		(lib_id "Diode:1N4148")
-		(at 237.49 57.15 0)
+		(at 237.49 57.15 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5005,7 +4989,7 @@
 		(dnp no)
 		(uuid "e4c10e99-5462-4be6-8708-d91cf8f2e9aa")
 		(property "Reference" "D2"
-			(at 235.966 55.372 0)
+			(at 238.76 59.436 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5013,7 +4997,7 @@
 			)
 		)
 		(property "Value" "1N4148"
-			(at 237.49 60.452 0)
+			(at 236.982 61.468 0)
 			(effects
 				(font
 					(size 1.27 1.27)

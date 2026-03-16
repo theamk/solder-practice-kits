@@ -31,7 +31,7 @@ In 2025-12, bought 5x for $4.00 (free "choice" shipping), but the listing is alr
 ### Misc parts
 
 - 1x DIP-16 socket
-- 7x 1.8W resistors... Perhaps 100 ohm? Need to test brightness, depends on color
+- 7x 1.8W resistors... 220 ohm to save battery, but can do as low as 100 ohm if want brighter.
 - 1x 0.1u capacitor (disc, with 2.54mm pin spacing)
 - 2x small diodes (any will work, as long as they fit in the hole)
 
@@ -104,3 +104,13 @@ Notes:
 - Now that I plan to program device with on-board buttons, why did I bother with programming connector at all?
 - +/- buttons is connected to RxD pin.. so when programmer is hooked up, it is driving those high hard,
   making those buttons not work.
+
+### Revision 1.1
+
+- Removed power switch sorting to GND
+- Reversed diodes
+- Removed programming header, centered the chip
+- Aligned switch and SEL button, moved many connections to back layer
+- Moved battery connector even higher
+- Decided to keep 7 resistors to keep firmware simpler, plus those are easy to solder
+- Decided to keep button on RxD, as other pins are even worse (and I should make a better programmer)
