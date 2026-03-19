@@ -122,3 +122,6 @@ Ordered:
    - Shipping Charge:    $6.45   (pro-rated, had 2nd order)
    - Sales Tax:          $1.14   (pro-rated)
    - Grand Total:        $19.28  ($0.64 ea, pro-rated)
+
+Notes:
+- For next revision, need to indicate where pin 1 is (LED module's label should be on the left)
