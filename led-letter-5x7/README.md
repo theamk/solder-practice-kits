@@ -114,3 +114,11 @@ Notes:
 - Moved battery connector even higher
 - Decided to keep 7 resistors to keep firmware simpler, plus those are easy to solder
 - Decided to keep button on RxD, as other pins are even worse (and I should make a better programmer)
+
+Ordered:
+- 30x, black color, "Lead-free HASL", everything else default
+- Cost:
+   - Merchandise Total:  $11.70
+   - Shipping Charge:    $6.45   (pro-rated, had 2nd order)
+   - Sales Tax:          $1.14   (pro-rated)
+   - Grand Total:        $19.28  ($0.64 ea, pro-rated)

@@ -77,3 +77,11 @@ Pricing estimate:
      - 10x $16.10 + $11.69 shipping  ($2.80 ea)
      - 20x $26.90 + $17.12 shipping  ($2.20 ea)
      - 30x $37.80 + $23.79 shipping  ($2.05 ea)
+
+Ordered:
+- 20x, purple color, "Lead-free HASL", everything else default
+- Cost:
+   - Merchandise Total:  $26.90
+   - Shipping Charge:    $14.83  (pro-rated, had 2nd order)
+   - Sales Tax:          $2.61   (pro-rated)
+   - Grand Total:        $44.32  ($2.22 ea, pro-rated)
